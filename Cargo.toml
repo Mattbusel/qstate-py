@@ -1,0 +1,21 @@
+[package]
+name = "qstate-py"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+description = "Python bindings for the qstate crate (hybrid ML-DSA + SLH-DSA signatures)"
+license = "MIT"
+repository = "https://github.com/Mattbusel/qstate-py"
+
+[lib]
+name = "_qstate_pq"
+crate-type = ["cdylib"]
+
+[dependencies]
+qstate = "0.1.1"
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
